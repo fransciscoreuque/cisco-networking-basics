@@ -15,18 +15,25 @@ Si un dispositivo envía una trama hacia un destino que el switch aún no conoce
 
 ---
 
-### 🛠️ Desarrollo del Laboratorio
+### Desarrollo del Laboratorio
 
-## SCHEMA
 
-![This is an alt text.](/home/tomas/Documents/cisco-networking-basics/img/schema.png "network schema.")
+
+![Network schema.](img/schema.png "network schema.")
 
 #### 1. Topología Inicial
-Diseñé una red con dos switches interconectados (`Switch0` y `Switch1`) y cuatro terminales (PCs y Laptops) configuradas en la misma subred (`192.168.1.0/24`).
+Diseñé una red con dos switches interconectados (`Switch0` y `Switch1`) y cuatro terminales (PCs y Laptops) configuradas en la misma subred (`192.168.1.0/24`). Pese a estar conectadas a los switchs con motivos meramentes academicos no le asigne ip a los demas terminales que no interfieren en la comunicacion para demostrar que sin una adecuada configuracion los dispositivos no funcionan correctamente
 
-*Antes de generar tráfico, verifiqué que la tabla de reenvío del switch estuviera vacía mediante la consola CLI:*
+*Antes de generar tráfico, verifiqué el contenido de la tabla de reenvío del switch, la cual esta compuesta por el unico dispositivo correctamente configurado:*
 
 ```bash
 Switch0# show mac-address-table
+```
+![mac address table](img/1.png "response")
+
+#### 2. Demostración del Flooding (Modo Simulación)
+Al ejecutar un comando ping desde la PC0 hacia la PC destino del otro extremo, se observa gráficamente cómo el Switch0 multiplica el sobre digital hacia todos los caminos posibles debido al desconocimiento de la dirección de destino.
+
+![flooding mac address](img/flooading.gif "response")
 
 
