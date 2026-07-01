@@ -35,5 +35,22 @@ Switch0# show mac-address-table
 Al ejecutar un comando ping desde la PC0 hacia la PC destino del otro extremo, se observa gráficamente cómo el Switch0 multiplica el sobre digital hacia todos los caminos posibles debido al desconocimiento de la dirección de destino.
 
 ![flooding mac address](img/flooading.gif "response")
+```bash
+C:\> ping 192.168.1.3
+```
 
 
+
+#### Ping con direcciones en memoria (Flujo Optimizado)
+
+Al repetir el comando ping bajo las mismas condiciones, el comportamiento de la red cambia por completo. El flujo ya no se inunda (flooding), sino que el paquete viaja de forma directa (Unicast) desde el remitente únicamente hacia el destinatario.
+
+![ping con cache arp](img/envio-con-cache.gif "response")
+```bash
+C:\> ping 192.168.1.3
+```
+Esto se debe a que la PC1 guarda en la cache ARP la direccion ip de la PC2 y viceversa
+![cache apr pc1](img/cachearpPC1.2.png "response")
+
+En principio la cache arp se encontraba vacia, porque la PC1 no habia enviado ni recibido tráfico directo de otras PCs.Pero luego al comunicarse con la pc2 con ip 192.168.1.3 guarda justamente esa direccion en memoria. para luego utilizarla si se repiten las condiciones 
+![cache apr pc2](img/cachearp2.png "response")
